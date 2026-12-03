@@ -1,0 +1,471 @@
+\documentclass[landscape,a0paper,fontscale=0.292]{baposter}
+
+\usepackage[vlined]{algorithm2e}
+\usepackage{times}
+\usepackage{calc}
+\usepackage{url}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{relsize}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{makecell}
+\usepackage{threeparttable}
+\usepackage{subfig}
+\usepackage{graphbox}
+\usepackage{wrapfig}
+\usepackage[most]{tcolorbox}
+\usepackage{tabularx}
+
+\usepackage{multicol}
+\usepackage[T1]{fontenc}
+\usepackage{ae}
+\usepackage{enumitem}
+\newcommand\Tstrut{\rule{0pt}{2.2ex}}       % "top" strut
+\newcommand\Bstrut{\rule[-1ex]{0pt}{0pt}} % "bottom" strut
+\newcommand{\TBstrut}{\Tstrut\Bstrut} % top&bottom struts
+\newcommand{\padl}{\hspace{1pt}}
+\newcommand{\padr}{\hspace{1pt}}
+
+\usepackage{colortbl}
+\usepackage{xcolor}
+
+\usepackage[pagebackref=true,breaklinks=true,colorlinks=true,bookmarks=false,linkcolor={red!50!black},urlcolor={magenta},citecolor={green!50!black}]{hyperref} 
+
+\input{colors}
+\input{box}
+
+\setlist[itemize]{leftmargin=*,nosep}
+    \setlength{\columnsep}{0.7em}
+    \setlength{\columnseprule}{0mm}
+
+\setlist[enumerate]{leftmargin=2.5em,nosep}
+    \setlength{\columnsep}{1.0em}
+    \setlength{\columnseprule}{0mm}
+
+%%%%%% abbreviations
+\makeatletter
+\DeclareRobustCommand\onedot{\futurelet\@let@token\@onedot}
+\def\@onedot{\ifx\@let@token.\else.\null\fi\xspace}
+
+\def\eg{\emph{e.g}\onedot} \def\Eg{\emph{E.g}\onedot}
+\def\ie{\emph{i.e}\onedot} \def\Ie{\emph{I.e}\onedot}
+\def\cf{\emph{c.f}\onedot} \def\Cf{\emph{C.f}\onedot}
+\def\etc{\emph{etc}\onedot} \def\vs{\emph{vs}\onedot}
+\def\wrt{w.r.t\onedot} \def\dof{d.o.f\onedot}
+\def\etal{\emph{et al}\onedot}
+\makeatother
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% % Save space in lists. Use this after the opening of the list
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \newcommand{\compresslist}{%
+% \setlength{\itemsep}{0pt}%
+% \setlength{\itemsep}{0pt}%
+% \setlength{\parskip}{0pt}%
+% \setlength{\parsep}{0pt}%
+% }
+\renewcommand{\rmdefault}{ptm} % Arial
+\renewcommand{\sfdefault}{ptm} % Arial
+
+\newcommand{\viewdir}{\boldsymbol{d}}
+\newcommand{\lightloc}{\boldsymbol{p}_l}
+\newcommand{\lightint}{L_e}
+\newcommand{\ray}{\boldsymbol{r}}
+\newcommand{\pixelcolor}{\boldsymbol{C}}
+\newcommand{\loss}{\mathcal{L}}
+\newcommand{\point}{\boldsymbol{x}}
+\newcommand{\lin}{L_{int}}
+\newcommand{\din}{\boldsymbol{w}_i}
+\newcommand{\normal}{\boldsymbol{n}}
+\newcommand{\brdf}{f_m}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Begin of Document
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Here starts the poster
+%%---------------------------------------------------------------------------
+%% Format it to your taste with the options
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{poster}{
+    % Show grid to help with alignment
+    grid=false,
+    columns=6,
+    % Column spacing
+    colspacing=0.7em,
+    % Color style
+    headerColorOne=mypurple,
+    borderColor=mypurple,
+    % Format of textbox
+    textborder=faded,
+    % Format of text header
+    headerborder=open,
+    headershape=roundedright,
+    headershade=plain,
+    background=none,
+    bgColorOne=cyan!10!white,
+    headerheight=0.16\textheight
+}
+% Eye Catcher
+{
+    \begin{tabular}{cc}
+        % Première colonne
+        \begin{tabular}{c}
+            \raisebox{0.075\height}{\includegraphics[height=0.0345\linewidth]{logo/UB}}
+            \\[0.2em]
+            \raisebox{0.075\height}{\includegraphics[height=0.025\linewidth]{logo/anr_logo}}
+        \end{tabular}
+        &
+        % Deuxième colonne
+        \begin{tabular}{c}
+            \raisebox{0.075\height}{\includegraphics[height=0.04\linewidth]{logo/LogoCouleur}}
+            \\[0.2em]
+            \raisebox{0.075\height}{\includegraphics[height=0.04\linewidth]{logo/logo_INCA}}
+        \end{tabular}
+    \end{tabular}
+}
+% Title
+{
+    \\[0.3em]\sc\huge\bf \textcolor{ctitle}{\Huge{i-DEQ}}: a stable \textcolor{ctitle}{\Huge{i}}nertial \textcolor{ctitle}{\Huge{D}}eep \textcolor{ctitle}{\Huge{EQ}}uilibrium model\\[0.15em] for image restoration
+}
+% Authors
+{
+    \vspace{0.3em} \textcolor{ctitle}{\textbf{Antonin Clerc}}$^1$ \enspace Marien Renaud$^2$ \enspace Baudouin Denis de Senneville$^1$ \enspace Nicolas Papadakis$^1$ \\[0.2em]
+    {\normalsize$^1$Univ. Bordeaux, CNRS, Inria, Bordeaux INP, IMB, UMR 5251, F-33400 Talence, France\\
+    $^2$Univ. Bordeaux, CNRS, Bordeaux INP, IMB, UMR 5251, F-33400 Talence, France}
+}
+% University logo
+{
+    \begin{tabular}{c}
+        \raisebox{-1.\height}{\includegraphics[align=c,width=0.14\linewidth]{logo/nips}}\\[-.5em]
+        \raisebox{-0.5\height}{
+        %\includegraphics[align=c,width=0.12\linewidth]{logo/link.pdf}\hspace{0.002\linewidth}
+        \hspace{2cm}\includegraphics[align=c,height=0.06\linewidth]{logo/kitlibre-qr-url.png}}
+    \end{tabular}
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% Now define the boxes that make up the poster
+%%%---------------------------------------------------------------------------
+%%% Each box has a name and can be placed absolutely or relatively.
+%%% The only inconvenience is that you can only specify a relative position 
+%%% towards an already declared box. So if you have a box attached to the 
+%%% bottom, one to the top and a third one which should be inbetween, you 
+%%% have to specify the top and bottom boxes before you specify the middle 
+%%% box.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\headerbox{\bf\color{ctitle} Inverse Problems in Imaging}{name=ip,column=0,row=0,span=2}{
+    \begin{minipage}[c]{\textwidth}
+        Given a degradation operator $A:\mathbb{R}^d\to\mathbb{R}^m$ and noise $n\sim\mathcal{N}(0,\sigma^2\operatorname{I})$, 
+        recover $x\in\mathbb{R}^d$ from the observation
+        \vspace{-0.5em}
+		\begin{equation*}
+		y=A(x)+n,
+        \vspace{-0.5em}
+		\end{equation*}
+		$\rightarrow$ \textbf{Maximum a posteriori} estimation:
+        \vspace{-0.5em}
+		\begin{equation*}
+		\textbf{(MAP)}\quad \hat{x}\in\arg\min_{x\in\mathbb{R}^d}
+		f(x,y)+\lambda g_\theta(x).
+        \vspace{-0.5em}
+		\end{equation*}
+        \begin{itemize}[leftmargin=2em]
+            \item \textbf{Data-fidelity term:} $f(x,y)=-\log p(y|x)$
+            \item \textbf{learnt regularizer:} $\lambda g_\theta(x)=-\log p(x)$
+        \end{itemize}
+        \vspace{0.5em}
+		Numerical estimation using \textbf{Model based optimization methods}:
+        \vspace{-0.5em}
+		\begin{equation*}
+            \begin{aligned}
+		\textbf{Gradient Descent:}\quad x^{k+1} &= x^k - \tau (\nabla f(x^k,y) + \lambda \nabla g_\theta(x^k)).%,\\
+        %\textbf{PGD:}\quad x^{k+1} &= \operatorname{prox}_{\tau f(\cdot,y)}\left(x^k-\tau\lambda\nabla g_\theta(x^k)\right).
+        \end{aligned}
+		\end{equation*}
+    \end{minipage}
+    \begin{custombox}{orangeabricot}{10}
+    \vspace{-0.7em}
+    \centering What prior information should the regularizer $g_\theta$ encode?
+    \vspace{-0.5em}
+    \end{custombox}
+}
+
+\headerbox{\bf\color{ctitle} Deep Equilibrium Networks}
+{name=DEQ,column=2,span=2}{
+
+\textbf{Key idea:} The output is defined as the fixed point of a
+weight-tied operator:
+$
+\bar{x}=T_\theta(\bar{x}),
+$
+obtained by iterating
+$x^{(k+1)}=T_\theta(x^{(k)})$ until convergence.
+\vspace{-0.6em}
+\begin{equation*}
+\textbf{DE-Grad [1]:}\quad
+x^{(k+1)}=x^{(k)}-\tau\left(
+\nabla_x f(x^{(k)};y)+\lambda_\theta g_\theta(x^{(k)})
+\right).
+\end{equation*}
+% =========================================================
+% RECONSTRUCTION AND TRAINING SIDE BY SIDE
+% =========================================================
+\noindent
+\begin{minipage}[t]{0.49\linewidth}
+\vspace{-1.2em}
+\begin{custombox}{orangeabricot}{10}
+\vspace{-0.5em}
+\customtitle{orangeabricot}{Reconstruction}
+
+\begin{enumerate}[leftmargin=5pt, label=\arabic*.]
+    \item Initialize $x^0$
+    \item Iterate
+    $
+    x^{k+1}=T_\theta(x^k)
+    $
+    \item Stop when
+    $
+    \|x^{k+1}-x^k\|<\varepsilon
+    $
+    \item Return
+    $
+    \hat{x}\approx x^k
+    $
+\end{enumerate}
+\vspace{0.2em}
+\end{custombox}
+
+\begin{itemize}[leftmargin=20pt]
+    \item[\pro] Variational reconstruction
+    \item[\pro] Expressive prior 
+    \item[\con] Long inference time
+\end{itemize}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\vspace{-1.2em}
+\begin{custombox}{orangeabricot}{10}
+\vspace{-0.5em}
+\customtitle{orangeabricot}{Training}
+
+\begin{enumerate}[leftmargin=5pt, label=\arabic*.]
+    \item Reach equilibrium\\
+    $
+    \bar{x}=T_\theta(\bar{x})
+    $
+    \item Compute loss
+    $
+    \mathcal{L}(\bar{x},x^\star)
+    $
+    \item Implicit differentiation
+\end{enumerate}
+\end{custombox}
+
+\begin{itemize}[leftmargin=20pt]
+    \item[\pro] Memory-efficient training
+    \item[\con] Long training time
+    \item[\con] Unstable training
+\end{itemize}
+\end{minipage}
+}
+
+\headerbox{\bf\color{ctitle} Reconstruction Paradigms}
+{name=paradigms,column=4,span=2}{
+
+    \noindent
+\begin{minipage}[t]{0.31\textwidth}
+    \customtitle{orangeabricot}{Plug-and-Play}
+
+    $\tilde{g}_\theta$ parameterized by a pretrained denoiser. 
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.31\textwidth}
+    \customtitle{orangeabricot}{Unrolling}
+    $K$ iterations
+    unfolded into a learnt network.
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.31\textwidth}
+    \customtitle{orangeabricot}{DEQ}
+    Output = equilibrium
+    of a learnt operator. 
+\end{minipage}
+    \input{table_paradigms}
+}
+
+
+\headerbox{\bf\color{ctitle} i-DEQ: an inertial DEQ}
+{name=iDEQ,column=0,below=ip,span=3}{
+
+    \begin{custombox}{orangeabricot}{10}
+        \vspace{-0.5em}
+        \textbf{i-DEQ:} An accelerated Deep Equilibrium method
+        with a stabilizing effect on training by incorporating restarted
+        inertia into the optimization iterations.
+        \vspace{-0.5em}
+    \end{custombox}
+
+    \noindent
+    \begin{minipage}[t]{0.48\textwidth}
+
+        \begin{itemize}[
+            label=\textcolor{vertsauge}{$\blacktriangleright$},
+            leftmargin=20pt
+        ]
+
+            \item \textbf{2--5$\times$ fixed point inference}
+            Introducing inertial extrapolation
+            into the fixed-point iterations [3]:
+            \begin{custombox}{orangeabricot}{10}
+            \vspace{-1.5em}
+            \begin{equation*}
+            \begin{aligned}
+                z^k &= x^k+(1-\alpha)(x^k-x^{k-1})\\
+                x^{k+1} &= z^k-\tau\left(\nabla f(z^k,y)+\lambda\nabla g_\theta(z^k)\right).
+            \end{aligned}
+            \end{equation*}
+            \vspace{-1.5em}
+            \end{custombox}
+
+            Prevent overshooting using a
+            restart mechanism:
+            \vspace{-0.5em}
+            \begin{custombox}{orangeabricot}{10}
+            \vspace{-0.7em}
+            \begin{equation*}
+                k\sum_{t=0}^{k-1}
+                \|x^{t+1}-x^t\|^2 > B^2.
+            \end{equation*}
+            \vspace{-1.2em}
+            \end{custombox}
+        \end{itemize}
+
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+
+        \begin{itemize}[
+            label=\textcolor{vertsauge}{$\blacktriangleright$},
+            leftmargin=10pt
+        ]
+
+            \item \textbf{Well-definedness guarantees.}
+            Energy-based process with 
+            $
+                g_\theta(x) := \frac{1}{2}
+                \|x-N_\theta(x)\|^2
+            $
+            [2, 4].
+            \customtitle{orangeabricot}{Proposition: Convergence [3]}
+            \begin{itemize}
+                \item $f$ is $L_f$-smooth and
+                $g_\theta$ is $L_{g_\theta}$-smooth.
+
+                \item $f$ has a $\rho_f$-Lipschitz Hessian
+                and $g_\theta$ has a
+                $\rho_{g_\theta}$-Lipschitz Hessian.
+            \end{itemize}
+            \begin{custombox}{orangeabricot}{10}
+            \vspace{-0.5em}
+            Then after at most $n$ iterations:
+            \vspace{-0.5em}
+            \[
+            \|\nabla F(\hat{x})\|
+            = \mathcal{O}(n^{-4/7}).
+            \vspace{-0.5em}
+            \]
+            \end{custombox}
+        \end{itemize}
+    \end{minipage}
+
+        {\centering 
+        \vspace{0.5em}
+        \includegraphics[width=0.49\linewidth]{images/psnr_vs_time.pdf} 
+        \includegraphics[width=0.49\linewidth]{images/psnr_vs_time_inference.pdf}}\vspace{-0.8em}
+        {\small
+        \begin{minipage}[t]{0.48\textwidth}
+        Influence of the number of fixed-point iterations during training forward pass. i-DEQ training is more stable than DEQ.
+        \end{minipage}
+        \hfill
+        \begin{minipage}[t]{0.48\textwidth}
+        PSNR versus inference time until reaching the stopping criterion. i-DEQ is 4$\times$ faster than DEQ.
+        \end{minipage}}
+}
+
+
+
+
+%
+\headerbox{\bf\color{ctitle} Experiments \& Results}{name=results,column=3,below=DEQ,span=3}{
+    \begin{minipage}[t]{0.49\textwidth}
+        %%%%%%%%%%%%%%%%%%% Neural Radiance Field  %%%%%%%%%%%%%%%%%%%%%%
+        % \textbf{\color{ctitle}Comparison with Neural Radiance Field Methods:}
+        %%%%%%%%%%%%%%%%%%%%%%%% table  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+        \vspace{-0.8em}
+        \textbf{\color{ctitle}Training Algorithm:}
+        \vspace{-0.8em}
+        \begin{center}
+            \includegraphics[width=.89\textwidth]{images/algo_iDEQ.png}
+        \end{center}
+        \vspace{-0.8em}
+        %%%%%%%%%%%%%%%%%%%%%%%% Single-view  %%%%%%%%%%%%%%%%%%%%%%%%%
+        \textbf{\color{ctitle}Accelerated $\times8$ MRI Reconstruction:}
+        %%%%%%%%%%%%%%%%%%%%%%%% table  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+        \vspace{-0.7em}
+        \begin{center}
+            \includegraphics[width=\textwidth]{images/results_MRI.png}
+        \end{center}
+        \vspace{-1.8em}
+        %%%%%%%%%%%%%%%%%%%%%%%% figure  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+        \begin{center}
+            \includegraphics[width=\textwidth]{images/MRI.png} 
+        \end{center}
+    \end{minipage}\hfill
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    %%%%%%%%%%%%%%%%% second column %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+    \begin{minipage}[t]{0.49\textwidth}
+        %%%%%%%%%%%%%%%%%%%%%%%% Ablation  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+        \textbf{\color{ctitle}Natural images inverse problems:} 
+        %%%%%%%%%%%%%%%%%%%%%%%% table  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+        \vspace{-0.8em}
+        \begin{center}
+            \includegraphics[align=c,width=\textwidth]{images/results_RGB.png} 
+        \end{center}
+        \vspace{-2em}
+        %%%%%%%%%%%%%%%%%%%%%%%% figure  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+        \begin{center}
+            \includegraphics[align=c,width=\textwidth]{images/images_RGB.png} 
+        \end{center}
+        
+        
+        %%%%%%%%%%%%%%%%%%%%%%%% References  %%%%%%%%%%%%%%%%%%%%%%%%%
+        \vspace{-0.8em}
+        \textbf{\color{ctitle}References:}
+        {\scriptsize
+        \begin{enumerate}[
+					label={[\arabic*]},
+					itemsep=0em,
+					topsep=0em,
+					parsep=0pt,
+					partopsep=0pt,
+					leftmargin=*,
+					labelindent=0em,
+				]
+		\item D. Gilton et al., “Deep Equilibrium Architectures for Inverse Problems in Imaging,” IEEE Trans. Comput. Imaging, 2021.
+		\item S. Hurault et al., “Gradient Step Denoiser for Convergent Plug-and-Play,” ICLR, 2022.
+		\item M. Renaud et al., “Provably Accelerated Imaging with Restarted Inertia and Score-Based Image Priors,” ICLR, 2026.
+		\item Z. Zou et al., “Deep Equilibrium Learning of Explicit Regularization Functionals for Imaging Inverse Problems,” IEEE Open J. of Signal Process., 2023.
+        
+        \end{enumerate}
+        }
+    \end{minipage}
+
+}
+\end{poster}
+\end{document}
